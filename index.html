@@ -2193,9 +2193,98 @@
   .shortcut-row .desc { color: var(--text-muted); }
 
   /* ==========================================================
+     Site footer（2026-11-17 新增署名）
+     ========================================================== */
+  .site-footer {
+    margin-top: clamp(32px, 5vw, 56px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    color: var(--text);
+  }
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--grad-brand);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    gap: 20px 28px;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 28px);
+  }
+  .footer-brand { display: flex; align-items: center; gap: 14px; }
+  .footer-logo {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    border-radius: var(--r-lg);
+    background: var(--grad-brand);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 900;
+    box-shadow: var(--shadow-md);
+  }
+  .footer-brand strong { display: block; font-size: 17px; font-weight: 800; }
+  .footer-brand div > span { display: block; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .footer-points {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  }
+  .footer-points li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .fp-icon { font-size: 20px; line-height: 1.3; }
+  .footer-points strong { display: block; font-size: 14px; font-weight: 700; }
+  .footer-points small { display: block; font-size: 13px; color: var(--text-subtle); line-height: 1.5; }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px;
+    padding: 14px clamp(20px, 2.5vw, 28px);
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 14px; color: var(--text-muted);
+  }
+  .site-credit { margin: 0; }
+  .site-credit__heart { display: inline-block; margin: 0 2px; }
+  .site-credit__author {
+    color: var(--brand-600); font-weight: 700; text-decoration: none;
+    border-bottom: 1px dotted currentColor; padding: 2px 0;
+  }
+  [data-theme="dark"] .site-credit__author { color: var(--brand-300); }
+  .site-credit__author:hover { color: var(--accent-600); }
+  .footer-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 6px 14px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  .footer-link:hover { border-color: var(--brand-400); color: var(--brand-600); }
+  @media (max-width: 900px) {
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .footer-points { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .footer-school { display: block; }
+    .footer-dot { display: none; }
+  }
+
+  /* ==========================================================
      Print mode
      ========================================================== */
   @media print {
+    .site-footer { display: none !important; }
     /* Hide UI chrome */
     .topnav, .hero, .stepper, .steps, details.help,
     .filter-bar, .export-actions, .toggle-bar, #alertArea,
@@ -2575,6 +2664,26 @@
       <div class="table-wrap" id="tableWrap"></div>
     </div>
   </div>
+
+  <!-- 頁尾（2026-11-17 新增署名） -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" aria-hidden="true">本</span>
+        <div><strong>本土語分班配對系統</strong><span>升級重新分班後，用姓名自動配對舊本土語選修名單</span></div>
+      </div>
+      <ul class="footer-points">
+        <li><span class="fp-icon" aria-hidden="true">🔒</span><div><strong>資料不離開瀏覽器</strong><small>100% 本機運算，名單不上雲</small></div></li>
+        <li><span class="fp-icon" aria-hidden="true">🎯</span><div><strong>錯字自動模糊比對</strong><small>疑似配對與多候選會標示待確認</small></div></li>
+        <li><span class="fp-icon" aria-hidden="true">📦</span><div><strong>單檔 HTML 可離線</strong><small>開過一次後，斷網也能配對</small></div></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+        <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" title="阿凱老師教育科技創新專區" class="site-credit__author">阿凱老師</a><span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span></p>
+      <a class="footer-link" href="https://github.com/cagoooo/local" target="_blank" rel="noopener noreferrer">💻 原始碼（GitHub）</a>
+    </div>
+  </footer>
 </div>
 
 <script>
